@@ -1,0 +1,32 @@
+# --- Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# --- IDEA ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# --- VS Code ---
+.vscode/
+
+# --- Eclipse ---
+.classpath
+.project
+.settings/
+
+# --- 日志 ---
+logs/
+*.log
+*.log.*
+
+# --- 操作系统杂项 ---
+.DS_Store
+Thumbs.db
+
+# --- 本地环境配置（含密码/密钥的配置不入库） ---
+application-local.yml
+application-local.yaml
