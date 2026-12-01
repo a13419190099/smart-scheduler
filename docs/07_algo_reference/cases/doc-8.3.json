@@ -1,0 +1,123 @@
+{
+  "caseId": "doc-8.3",
+  "category": "unsolvable",
+  "title": "docs/02 §8.3 无解：6 节点穷举证明",
+  "input": {
+    "slotsPerDay": 4,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T2",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T3",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 100,
+        "type": "NORMAL",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "TEACHER_ONLY_AVAILABLE",
+        "targetId": "T1",
+        "weekDays": [
+          1
+        ]
+      },
+      {
+        "ruleType": "TEACHER_ONLY_AVAILABLE",
+        "targetId": "T2",
+        "weekDays": [
+          1
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C2",
+        "teacherId": "T2",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [],
+    "budget": {
+      "maxNodes": 50000,
+      "timeLimitMs": 3000
+    }
+  },
+  "expected": {
+    "kind": "unsolvable",
+    "backtrackUsed": false,
+    "budgetExhausted": false,
+    "placements": [
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 3,
+        "endSlot": 4,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      }
+    ],
+    "unplacedSessions": [
+      {
+        "courseId": "C2",
+        "length": 2,
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C2",
+        "length": 2,
+        "sessionIndex": 1
+      }
+    ],
+    "conflictCodes": [
+      "ROOM_CONFLICT",
+      "TEACHER_ONLY_AVAILABLE"
+    ],
+    "nodesExact": null,
+    "nodesMax": null
+  }
+}

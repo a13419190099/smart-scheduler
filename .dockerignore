@@ -1,0 +1,37 @@
+# 构建上下文排除清单
+# 作用：Docker 构建前会把整个目录打包发给 daemon，不排除的话
+# frontend/node_modules（上千个文件）和 target 会被一起传过去，构建慢到无法忍受。
+
+# Java 构建产物：镜像里由 Maven 重新编译，不需要宿主机的旧产物
+target/
+*.jar
+
+# 版本控制与 IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+
+# 前端：由 frontend/Dockerfile 单独构建，不进后端镜像上下文
+frontend/
+
+# 测试脚本与截图：只在本地/CI 跑，不打进运行镜像
+tests/
+docs/
+*.png
+
+# 只排除仓库根目录的文档。
+# 注意必须写 /*.md 而不是 *.md：后者会把 src/main/resources/knowledge/*.md 一起排掉，
+# 那是 AI RAG 的知识库文件，缺了它容器里的问答会退化成「知识库 0 条切片」。
+/*.md
+
+# 中间件编排与镜像文件本身
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# 本地环境文件：绝对不能进镜像（API Key 泄露风险）
+.env
+.env.*
+*.log

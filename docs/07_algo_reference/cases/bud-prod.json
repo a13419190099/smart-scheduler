@@ -1,0 +1,314 @@
+{
+  "caseId": "bud-prod",
+  "category": "budget",
+  "title": "生产预算 MAX_NODES=50000 确定性耗尽",
+  "input": {
+    "slotsPerDay": 12,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T2",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T3",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 100,
+        "type": "NORMAL",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R2",
+        "capacity": 100,
+        "type": "NORMAL",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "TEACHER_ONLY_AVAILABLE",
+        "targetId": "T1",
+        "weekDays": [
+          1,
+          2
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C2",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C3",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C4",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C5",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C6",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C7",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C8",
+        "teacherId": "T1",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [],
+    "budget": {
+      "maxNodes": 50000,
+      "timeLimitMs": 120000
+    }
+  },
+  "expected": {
+    "kind": "budget_exhausted",
+    "backtrackUsed": false,
+    "budgetExhausted": true,
+    "placements": [
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C2",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 3,
+        "endSlot": 4,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C2",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 3,
+        "endSlot": 4,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C3",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 5,
+        "endSlot": 6,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C3",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 5,
+        "endSlot": 6,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C4",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 7,
+        "endSlot": 8,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C4",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 7,
+        "endSlot": 8,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C5",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 9,
+        "endSlot": 10,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C5",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 9,
+        "endSlot": 10,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C6",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 11,
+        "endSlot": 12,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C6",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 11,
+        "endSlot": 12,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      }
+    ],
+    "unplacedSessions": [
+      {
+        "courseId": "C7",
+        "length": 2,
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C7",
+        "length": 2,
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C8",
+        "length": 2,
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C8",
+        "length": 2,
+        "sessionIndex": 1
+      }
+    ],
+    "conflictCodes": [
+      "ROOM_CONFLICT",
+      "TEACHER_CONFLICT",
+      "TEACHER_ONLY_AVAILABLE"
+    ],
+    "nodesExact": null,
+    "nodesMax": null
+  }
+}

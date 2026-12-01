@@ -1,0 +1,129 @@
+{
+  "caseId": "budget-015-r",
+  "category": "budget",
+  "title": "随机实例注入 maxNodes=1：预算耗尽兜底",
+  "input": {
+    "slotsPerDay": 4,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T2",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T3",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 53,
+        "type": "NORMAL",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R2",
+        "capacity": 100,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "TEACHER_ONLY_AVAILABLE",
+        "targetId": "T2",
+        "weekDays": [
+          1
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 50,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C2",
+        "teacherId": "T2",
+        "studentCount": 45,
+        "weeklyHours": 2,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [
+      {
+        "teacherId": "T3",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 3,
+        "endSlot": 4,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      }
+    ],
+    "budget": {
+      "maxNodes": 1,
+      "timeLimitMs": null
+    }
+  },
+  "expected": {
+    "kind": "budget_exhausted",
+    "backtrackUsed": false,
+    "budgetExhausted": true,
+    "placements": [
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1",
+        "sessionIndex": 1
+      }
+    ],
+    "unplacedSessions": [
+      {
+        "courseId": "C2",
+        "length": 2,
+        "sessionIndex": 0
+      }
+    ],
+    "conflictCodes": [
+      "ROOM_CONFLICT",
+      "ROOM_TYPE",
+      "TEACHER_ONLY_AVAILABLE"
+    ],
+    "nodesExact": null,
+    "nodesMax": 1
+  }
+}

@@ -1,0 +1,137 @@
+# ==============================================================
+# 智能排课系统 - 全栈一键编排
+#
+# 一条命令起完整系统：
+#   docker compose up -d --build
+#
+# 端口分配（宿主机 → 容器）：
+#   80   → frontend (nginx 托管 Vue 构建产物，并反代 /api)
+#   8081 → app      (Spring Boot，直连调试/接口文档用)
+#   3307 → mysql    (3306 被本机已装的 MySQL 占用，故错开，避免冲突)
+#   6379 → redis
+#   5672 → rabbitmq (AMQP)   15672 → rabbitmq 管理后台 guest/guest
+#
+# 顶层 name 必须写：本项目目录含中文，Compose 无法从路径推断项目名，
+# 不写会报 "project name must not be empty"。写了之后命令里不用再带 -p。
+# ==============================================================
+name: scheduler
+
+services:
+  # ---------- 数据库 ----------
+  mysql:
+    image: mysql:8.4
+    container_name: scheduler-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${SCHEDULER_DB_PASSWORD:-123456}
+      # 预建库：Spring 的 sql.init 会在这个库里执行 schema.sql 建表+种子数据
+      MYSQL_DATABASE: scheduler
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      # 映射 3307：宿主机 3306 已被本机 MySQL 占用，直接映射会启动失败。
+      # 想用客户端连容器库就填 127.0.0.1:3307。
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # 用 CMD-SHELL 而不是 CMD：$$ 转义后的变量需要 shell 展开，
+      # exec 形式不会展开，会把密码当成字面量 "$$MYSQL_ROOT_PASSWORD" 导致永远不健康。
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # ---------- 缓存：排课预览快照（TTL 30 分钟） ----------
+  redis:
+    image: redis:7-alpine
+    container_name: scheduler-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ---------- 消息队列：审计日志异步落库 ----------
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: scheduler-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"     # AMQP 应用连接端口
+      - "15672:15672"   # 管理后台 http://localhost:15672
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ---------- 后端 Spring Boot ----------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: scheduler-app:1.0.0
+    container_name: scheduler-app
+    restart: unless-stopped
+    environment:
+      # 容器网络内用服务名互连，不能用 127.0.0.1（那指向容器自己）
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: scheduler
+      DB_USERNAME: root
+      SCHEDULER_DB_PASSWORD: ${SCHEDULER_DB_PASSWORD:-123456}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      JWT_SECRET: ${JWT_SECRET:-guanlan-scheduler-demo-secret-key-must-be-at-least-32-chars}
+      # DeepSeek Key：从宿主机环境变量或同目录 .env 文件注入，绝不写死在镜像里。
+      # 留空时 AI 问答自动降级为「模板模式」（直接引用知识库条款原文），功能不中断。
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      TZ: Asia/Shanghai
+    ports:
+      - "8081:8081"
+    depends_on:
+      # 等中间件真正就绪再启动应用，避免首启时缓存/MQ 走降级分支
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  # ---------- 前端 nginx ----------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: scheduler-frontend:1.0.0
+    container_name: scheduler-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      # 用 service_started 而非 service_healthy：后端首次启动要建表+灌种子数据，
+      # 健康检查通过前前端就一直起不来；nginx 反代时后端还没好只会短暂 502，
+      # 不影响容器就绪，浏览器刷新即可。
+      - app
+
+volumes:
+  mysql-data:
+  redis-data:
+  rabbitmq-data:

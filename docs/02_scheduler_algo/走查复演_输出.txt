@@ -1,0 +1,299 @@
+﻿== 场景8.1 ==
+贪心落位: [('C1', 'T1', 'R2', 1, '1-2'), ('C1', 'T1', 'R2', 2, '1-2'), ('C2', 'T2', 'R3', 1, '1-2'), ('C2', 'T2', 'R3', 2, '1-2'), ('C3', 'T2', 'R1', 1, '3-4')] 未落位: []
+结论: PASS 
+
+== 场景8.2 ==
+贪心落位: [('C1', 'T1', 'R1', 1, '1-2'), ('C1', 'T1', 'R1', 2, '1-2'), ('C2', 'T2', 'R1', 1, '3-4')] 未落位: [{'c': 'C2', 'len': 2}]
+回溯: 成功= True 节点数= 105
+  L0 放 C1 day1 s1-2 @R1
+  L1 放 C1 day2 s1-2 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s1-2 @R1
+  L1 放 C1 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s3-4 @R1
+  L1 放 C1 day2 s2-3 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s2-3 @R1
+  L1 放 C1 day2 s3-4 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s3-4 @R1
+  L1 放 C1 day3 s1-2 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s1-2 @R1
+  L1 放 C1 day3 s2-3 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s2-3 @R1
+  L1 放 C1 day3 s3-4 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s3-4 @R1
+  L1 放 C1 day4 s1-2 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s1-2 @R1
+  L1 放 C1 day4 s2-3 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s2-3 @R1
+  L1 放 C1 day4 s3-4 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s3-4 @R1
+  L1 放 C1 day5 s1-2 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s1-2 @R1
+  L1 放 C1 day5 s2-3 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s2-3 @R1
+  L1 放 C1 day5 s3-4 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s3-4 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 候选耗尽 C1
+  L0 退 C1 day1 s1-2 @R1
+  L0 放 C1 day1 s2-3 @R1
+  L1 放 C1 day2 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s1-2 @R1
+  L1 放 C1 day2 s2-3 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s2-3 @R1
+  L1 放 C1 day2 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s3-4 @R1
+  L1 放 C1 day3 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s1-2 @R1
+  L1 放 C1 day3 s2-3 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s2-3 @R1
+  L1 放 C1 day3 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s3-4 @R1
+  L1 放 C1 day4 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s1-2 @R1
+  L1 放 C1 day4 s2-3 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s2-3 @R1
+  L1 放 C1 day4 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s3-4 @R1
+  L1 放 C1 day5 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s1-2 @R1
+  L1 放 C1 day5 s2-3 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s2-3 @R1
+  L1 放 C1 day5 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s3-4 @R1
+  L2 候选耗尽 C2
+  L2 候选耗尽 C2
+  L2 候选耗尽 C2
+  L2 候选耗尽 C2
+  L2 候选耗尽 C2
+  L2 候选耗尽 C2
+  L1 候选耗尽 C1
+  L0 退 C1 day1 s2-3 @R1
+  L0 放 C1 day1 s3-4 @R1
+  L1 放 C1 day2 s1-2 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s1-2 @R1
+  L1 放 C1 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s1-2 @R1
+  L1 放 C1 day2 s2-3 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s2-3 @R1
+  L1 放 C1 day2 s3-4 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day2 s3-4 @R1
+  L1 放 C1 day3 s1-2 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s1-2 @R1
+  L1 放 C1 day3 s2-3 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s2-3 @R1
+  L1 放 C1 day3 s3-4 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day3 s3-4 @R1
+  L1 放 C1 day4 s1-2 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s1-2 @R1
+  L1 放 C1 day4 s2-3 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s2-3 @R1
+  L1 放 C1 day4 s3-4 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day4 s3-4 @R1
+  L1 放 C1 day5 s1-2 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s1-2 @R1
+  L1 放 C1 day5 s2-3 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s2-3 @R1
+  L1 放 C1 day5 s3-4 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day5 s3-4 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 候选耗尽 C1
+  L0 退 C1 day1 s3-4 @R1
+  L0 放 C1 day2 s1-2 @R1
+  L1 放 C1 day1 s1-2 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s1-2 @R1
+  L1 放 C1 day1 s2-3 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s2-3 @R1
+  L1 放 C1 day1 s3-4 @R1
+  L2 放 C2 day1 s1-2 @R1
+  L3 候选耗尽 C2
+  L2 退 C2 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s3-4 @R1
+  L1 放 C1 day2 s3-4 @R1
+  L2 放 C2 day1 s3-4 @R1
+  L3 放 C2 day1 s1-2 @R1
+(另有 36 条周末分支放/退尝试，静态分+1000 排在最后，此处略)
+回溯后落位: [('C1', 'T1', 'R1', 2, '1-2'), ('C1', 'T1', 'R1', 2, '3-4'), ('C2', 'T2', 'R1', 1, '1-2'), ('C2', 'T2', 'R1', 1, '3-4')]
+结论: PASS 
+
+== 场景8.3 ==
+贪心落位: [('C1', 'T1', 'R1', 1, '1-2'), ('C1', 'T1', 'R1', 1, '3-4')] 未落位: [{'c': 'C2', 'len': 2}, {'c': 'C2', 'len': 2}]
+回溯: 成功= False (期望 False=证明无解) 节点数= 6
+  L0 放 C1 day1 s1-2 @R1
+  L1 放 C1 day1 s3-4 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s3-4 @R1
+  L1 候选耗尽 C1
+  L0 退 C1 day1 s1-2 @R1
+  L0 放 C1 day1 s2-3 @R1
+  L1 候选耗尽 C1
+  L0 退 C1 day1 s2-3 @R1
+  L0 放 C1 day1 s3-4 @R1
+  L1 放 C1 day1 s1-2 @R1
+  L2 候选耗尽 C2
+  L1 退 C1 day1 s1-2 @R1
+  L1 候选耗尽 C1
+  L0 退 C1 day1 s3-4 @R1
+  L0 候选耗尽 C1
+结论: PASS

@@ -1,0 +1,17 @@
+# 前端构建上下文排除
+# 作用：node_modules 有上万个文件，且 Linux 容器里的二进制依赖与 Windows 宿主机不兼容，
+# 必须排除后由容器内 npm ci 重新安装；dist 也由容器内重新构建。
+node_modules/
+dist/
+
+.git/
+.gitignore
+*.log
+
+# 本地开发配置
+.env.local
+.env.*.local
+
+# 镜像与忽略文件自身
+Dockerfile
+.dockerignore

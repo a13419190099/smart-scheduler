@@ -1,0 +1,197 @@
+{
+  "caseId": "unsolvable-014-r",
+  "category": "unsolvable",
+  "title": "随机实例(seed偏移11)",
+  "input": {
+    "slotsPerDay": 6,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T2",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "T3",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 200,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R2",
+        "capacity": 120,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R3",
+        "capacity": 50,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "TEACHER_ONLY_AVAILABLE",
+        "targetId": "T1",
+        "weekDays": [
+          1,
+          3,
+          4
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 20,
+        "weeklyHours": 2,
+        "roomType": "TIERED",
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1"
+      },
+      {
+        "id": "C2",
+        "teacherId": "T1",
+        "studentCount": 30,
+        "weeklyHours": 4,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C3",
+        "teacherId": "T3",
+        "studentCount": 40,
+        "weeklyHours": 4,
+        "roomType": "TIERED",
+        "weekStart": 5,
+        "weekEnd": 8,
+        "termId": "S1"
+      },
+      {
+        "id": "C4",
+        "teacherId": "T2",
+        "studentCount": 30,
+        "weeklyHours": 2,
+        "roomType": "TIERED",
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [
+      {
+        "teacherId": "T3",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 5,
+        "endSlot": 5,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "teacherId": "T3",
+        "classroomId": "R2",
+        "weekDay": 1,
+        "startSlot": 5,
+        "endSlot": 6,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      }
+    ],
+    "budget": {
+      "maxNodes": 50000,
+      "timeLimitMs": 3000
+    }
+  },
+  "expected": {
+    "kind": "unsolvable",
+    "backtrackUsed": false,
+    "budgetExhausted": false,
+    "placements": [
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R3",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C3",
+        "teacherId": "T3",
+        "classroomId": "R1",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 5,
+        "weekEnd": 8,
+        "termId": "S1",
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C3",
+        "teacherId": "T3",
+        "classroomId": "R1",
+        "weekDay": 2,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 5,
+        "weekEnd": 8,
+        "termId": "S1",
+        "sessionIndex": 1
+      },
+      {
+        "courseId": "C4",
+        "teacherId": "T2",
+        "classroomId": "R2",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1",
+        "sessionIndex": 0
+      }
+    ],
+    "unplacedSessions": [
+      {
+        "courseId": "C2",
+        "length": 2,
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C2",
+        "length": 2,
+        "sessionIndex": 1
+      }
+    ],
+    "conflictCodes": [
+      "ROOM_CONFLICT",
+      "ROOM_TYPE",
+      "TEACHER_CONFLICT",
+      "TEACHER_ONLY_AVAILABLE"
+    ],
+    "nodesExact": null,
+    "nodesMax": null
+  }
+}

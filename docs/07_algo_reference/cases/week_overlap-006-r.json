@@ -1,0 +1,94 @@
+{
+  "caseId": "week_overlap-006-r",
+  "category": "week_overlap",
+  "title": "随机实例(seed偏移16)",
+  "input": {
+    "slotsPerDay": 6,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 50,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R2",
+        "capacity": 30,
+        "type": "LAB",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R3",
+        "capacity": 100,
+        "type": "LAB",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "TEACHER_ONLY_AVAILABLE",
+        "targetId": "T1",
+        "weekDays": [
+          3
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 50,
+        "weeklyHours": 2,
+        "roomType": "NORMAL",
+        "weekStart": 2,
+        "weekEnd": 12,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [
+      {
+        "teacherId": "T1",
+        "classroomId": "R2",
+        "weekDay": 4,
+        "startSlot": 2,
+        "endSlot": 3,
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1"
+      }
+    ],
+    "budget": {
+      "maxNodes": 50000,
+      "timeLimitMs": 3000
+    }
+  },
+  "expected": {
+    "kind": "unsolvable",
+    "backtrackUsed": false,
+    "budgetExhausted": false,
+    "placements": [],
+    "unplacedSessions": [
+      {
+        "courseId": "C1",
+        "length": 2,
+        "sessionIndex": 0
+      }
+    ],
+    "conflictCodes": [
+      "ROOM_CAPACITY",
+      "ROOM_CONFLICT",
+      "ROOM_TYPE",
+      "TEACHER_CONFLICT",
+      "TEACHER_ONLY_AVAILABLE"
+    ],
+    "nodesExact": null,
+    "nodesMax": null
+  }
+}

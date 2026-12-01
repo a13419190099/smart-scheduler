@@ -1,0 +1,102 @@
+{
+  "caseId": "normal-014-r",
+  "category": "normal",
+  "title": "随机实例(seed偏移121)",
+  "input": {
+    "slotsPerDay": 4,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 30,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R2",
+        "capacity": 120,
+        "type": "NORMAL",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R3",
+        "capacity": 200,
+        "type": "LAB",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "TEACHER_UNAVAILABLE",
+        "targetId": "T1",
+        "weekDays": [
+          5
+        ]
+      },
+      {
+        "ruleType": "ROOM_UNAVAILABLE",
+        "targetId": "R2",
+        "weekDays": [
+          2
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 20,
+        "weeklyHours": 2,
+        "roomType": "LAB",
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [
+      {
+        "teacherId": "T1",
+        "classroomId": "R3",
+        "weekDay": 1,
+        "startSlot": 2,
+        "endSlot": 3,
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1"
+      }
+    ],
+    "budget": {
+      "maxNodes": 50000,
+      "timeLimitMs": 3000
+    }
+  },
+  "expected": {
+    "kind": "placed",
+    "backtrackUsed": false,
+    "budgetExhausted": false,
+    "placements": [
+      {
+        "courseId": "C1",
+        "teacherId": "T1",
+        "classroomId": "R3",
+        "weekDay": 2,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 1,
+        "weekEnd": 8,
+        "termId": "S1",
+        "sessionIndex": 0
+      }
+    ],
+    "unplacedSessions": [],
+    "conflictCodes": [],
+    "nodesExact": null,
+    "nodesMax": null
+  }
+}

@@ -1,0 +1,88 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: scheduler-system
+  datasource:
+    # 主机/端口/库名拆成环境变量：裸跑时默认连本机 3306，
+    # 容器部署时由 compose 注入 DB_HOST=mysql、DB_PORT=3306（容器网络内用服务名解析）。
+    # 需要整体覆盖时可直接给 SPRING_DATASOURCE_URL，它的优先级高于本行。
+    url: "jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:scheduler}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true"
+    username: ${DB_USERNAME:root}
+    password: ${SCHEDULER_DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      encoding: utf-8
+  # Redis：docker compose -p scheduler up -d 启动后可用；连不上时应用仍能启动，预览缓存降级到内存
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        # MQ 未启动时拉长容器重连间隔，避免日志每 5 秒刷屏（容器起来后会自动连上）
+        recovery-interval: 20000
+        # 消费失败重试
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000
+          multiplier: 2
+          max-interval: 30000
+  webflux:
+    # 只用于 WebClient 调 DeepSeek，不启用响应式容器
+    base-path: /
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# JWT 认证：密钥可用环境变量覆盖；生产环境务必改掉默认值
+jwt:
+  secret: ${JWT_SECRET:guanlan-scheduler-demo-secret-key-must-be-at-least-32-chars}
+  access-token-expire-minutes: 120
+  refresh-token-expire-days: 7
+
+# DeepSeek API：从 week0-chatbot 的 .env 读取后注入环境变量，绝不硬编码进代码或 git
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+  timeout-seconds: 20
+
+logging:
+  level:
+    # MQ 未启动时容器会周期性重连；降到 ERROR 之上避免每 5 秒刷屏（容器起来后正常消费不受影响）
+    org.springframework.amqp.rabbit.listener: OFF
+
+# Knife4j / OpenAPI 文档：http://localhost:8081/doc.html
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 排课系统
+      paths-to-match: /api/**
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# 排课预览缓存策略：redis（默认）/ memory（Docker 未起时自动降级）
+scheduler:
+  preview-cache: ${PREVIEW_CACHE:auto}

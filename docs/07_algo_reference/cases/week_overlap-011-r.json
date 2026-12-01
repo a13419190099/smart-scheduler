@@ -1,0 +1,126 @@
+{
+  "caseId": "week_overlap-011-r",
+  "category": "week_overlap",
+  "title": "随机实例(seed偏移21)",
+  "input": {
+    "slotsPerDay": 4,
+    "dailyLoadLimit": 6,
+    "teachers": [
+      {
+        "id": "T1",
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "capacity": 40,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "R2",
+        "capacity": 120,
+        "type": "TIERED",
+        "status": "ACTIVE"
+      }
+    ],
+    "constraints": [
+      {
+        "ruleType": "ROOM_UNAVAILABLE",
+        "targetId": "R1",
+        "weekDays": [
+          2
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "id": "C1",
+        "teacherId": "T1",
+        "studentCount": 50,
+        "weeklyHours": 2,
+        "roomType": "LAB",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      },
+      {
+        "id": "C2",
+        "teacherId": "T1",
+        "studentCount": 80,
+        "weeklyHours": 2,
+        "roomType": "NORMAL",
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S2"
+      },
+      {
+        "id": "C3",
+        "teacherId": "T1",
+        "studentCount": 80,
+        "weeklyHours": 2,
+        "roomType": "TIERED",
+        "weekStart": 5,
+        "weekEnd": 12,
+        "termId": "S1"
+      }
+    ],
+    "existingSchedules": [
+      {
+        "teacherId": "T1",
+        "classroomId": "R2",
+        "weekDay": 4,
+        "startSlot": 2,
+        "endSlot": 3,
+        "weekStart": 1,
+        "weekEnd": 16,
+        "termId": "S1"
+      }
+    ],
+    "budget": {
+      "maxNodes": 50000,
+      "timeLimitMs": 3000
+    }
+  },
+  "expected": {
+    "kind": "unsolvable",
+    "backtrackUsed": false,
+    "budgetExhausted": false,
+    "placements": [
+      {
+        "courseId": "C3",
+        "teacherId": "T1",
+        "classroomId": "R2",
+        "weekDay": 1,
+        "startSlot": 1,
+        "endSlot": 2,
+        "weekStart": 5,
+        "weekEnd": 12,
+        "termId": "S1",
+        "sessionIndex": 0
+      }
+    ],
+    "unplacedSessions": [
+      {
+        "courseId": "C1",
+        "length": 2,
+        "sessionIndex": 0
+      },
+      {
+        "courseId": "C2",
+        "length": 2,
+        "sessionIndex": 0
+      }
+    ],
+    "conflictCodes": [
+      "ROOM_CAPACITY",
+      "ROOM_CONFLICT",
+      "ROOM_TYPE",
+      "ROOM_UNAVAILABLE",
+      "TEACHER_CONFLICT"
+    ],
+    "nodesExact": null,
+    "nodesMax": null
+  }
+}

@@ -1,0 +1,37 @@
+/* 全局样式：重置默认边距，使用系统字体。主题色走 Element Plus 默认蓝色。 */
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: #f5f7fa;
+  color: #303133;
+}
+.page-container { padding: 20px; }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.page-header h2 { margin: 0; font-size: 20px; }
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+/* 课表网格：7 天 × 12 节，横向滚动 */
+.schedule-grid { display: grid; grid-template-columns: 60px repeat(7, minmax(130px, 1fr)); gap: 4px; min-width: 980px; }
+.grid-cell {
+  border: 1px solid #e4e7ed;
+  border-radius: 4px;
+  min-height: 62px;
+  padding: 4px;
+  font-size: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.grid-cell.header { background: #409eff; color: #fff; text-align: center; font-weight: bold; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+.grid-cell.slot-label { background: #f0f2f5; text-align: center; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #606266; }
+.grid-cell.has-course { background: #ecf5ff; border-color: #409eff; cursor: pointer; }
+.grid-cell.has-course:hover { background: #d9ecff; }
+.grid-cell.preview { background: #fdf6ec; border-color: #e6a23c; }
+.course-chip { line-height: 1.35; }
+.course-chip .name { font-weight: 600; color: #303133; }
+.course-chip .meta { color: #909399; font-size: 11px; }
