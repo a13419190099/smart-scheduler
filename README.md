@@ -1,6 +1,14 @@
 # 智能排课系统（Guanlan Smart Scheduler）
 
-基于 W4 架构设计定稿实现的前后端分离排课系统：Spring Boot 3 + Vue 3 + MySQL 8 + Redis + RabbitMQ + JWT + DeepSeek RAG 问答。
+面向高校排课场景的前后端分离系统：按教师、教室、时段、连堂等约束自动排课，排不下时给出「哪门课、因为什么排不下」；内置排课规章问答，答案带条款号与原文出处，检索不到依据就拒答。
+
+**技术栈**：Spring Boot 3 · MyBatis-Plus · MySQL 8 · Redis · RabbitMQ · JWT · Vue 3 · Element Plus · DeepSeek（RAG）· Docker Compose
+
+**规模**：10 个业务模块 / 49 个接口 / 9 张表 / 10 个页面
+
+**验收结果**：单元测试 7/7 · 接口测试 57/57 · 页面端到端 26/26 · 代码走查 54 个检查点，查出 8 个缺陷并全部修复补回归
+
+**分工说明**：架构、接口与页面设计、排课算法、测试方案、验收标准由 DeepSeek Harness（观澜）的多 Agent 协作产出；代码实现与缺陷修复由 WorkBuddy 完成；需求边界、完成标准与逐条验收由本人负责。设计与验收文档在 `docs/` 下，保留任务编号与评审记录。
 
 ## 一、快速启动
 
@@ -8,17 +16,18 @@
 
 | 方式 | 适合场景 | 需要什么 |
 |---|---|---|
-| **A. 全栈容器化** | 演示、交付、截图取证 | 只要 Docker Desktop |
+| **A. 全栈容器化** | 演示、交付、截图 | 只要 Docker Desktop |
 | **B. 本地裸跑** | 改代码调试（热更新） | JDK 17 + Maven + Node + MySQL |
 
 ---
 
 ### 方式 A：一条命令起全站（Docker）
 
-**前置条件**：Docker Desktop 已启动（双击 `C:\Program Files\Docker\Docker\Docker Desktop.exe`，等右下角鲸鱼图标变绿）。
+**前置条件**：Docker Desktop 已启动（等右下角鲸鱼图标变绿）。
 
 ```bash
-cd "D:\deepseek\观澜\项目"
+git clone https://github.com/a13419190099/smart-scheduler.git
+cd smart-scheduler
 cp .env.example .env           # 首次：生成环境变量文件（可留空用默认值）
 docker compose up -d --build   # 构建镜像并启动 5 个服务
 ```
@@ -61,7 +70,7 @@ mysqldump -u root -p123456 scheduler > backup.sql
 docker exec -i scheduler-mysql mysql -uroot -p123456 scheduler < backup.sql
 ```
 
-**DeepSeek Key**：容器内读不到宿主机的 `D:\work Buddy\week0-chatbot\.env`，要写进项目根的 `.env`（已被 `.gitignore` 忽略）：
+**DeepSeek Key**：容器内读不到本机 `week0-chatbot/.env` 里已有的 Key，要写进项目根的 `.env`（已被 `.gitignore` 忽略）：
 
 ```
 DEEPSEEK_API_KEY=sk-xxxx
@@ -110,18 +119,18 @@ docker info | grep -A3 "Registry Mirrors"
 
 ```bash
 # 先手动双击启动 Docker Desktop，等右下角鲸鱼图标变绿，再执行：
-cd "D:\deepseek\观澜\项目"
+cd smart-scheduler
 docker compose up -d redis rabbitmq      # 只起中间件，不构建应用镜像
 ```
 
-> 不需要再带 `-p scheduler`：`docker-compose.yml` 顶层已写 `name: scheduler`，规避了中文目录导致的项目名为空。
+> 不需要再带 `-p scheduler`：`docker-compose.yml` 顶层已写 `name: scheduler`，规避了目录名带空格导致的项目名为空。
 >
 > 启动后：Redis 6379、RabbitMQ 5672 / 管理后台 http://localhost:15672（guest/guest）
 
 #### 2. 启动后端
 
 ```bash
-cd "D:\deepseek\观澜\项目"
+cd smart-scheduler
 mvn spring-boot:run
 ```
 
@@ -130,7 +139,7 @@ mvn spring-boot:run
 #### 3. 启动前端
 
 ```bash
-cd "D:\deepseek\观澜\项目\frontend"
+cd smart-scheduler/frontend
 npm install          # 首次运行
 npm run dev
 ```
@@ -145,7 +154,7 @@ npm run dev
 |---|---|---|
 | admin | admin123 | ADMIN（全部权限） |
 
-首次登录后密码哈希会自动从明文升级为 BCrypt。DeepSeek API Key 从 `D:\work Buddy\week0-chatbot\.env` 自动读取，未配置时 AI 问答降级为模板模式（仍可回答，答案由条款原文拼接）。
+首次登录后密码哈希会自动从明文升级为 BCrypt。DeepSeek API Key 从本机 `week0-chatbot/.env` 自动读取，未配置时 AI 问答降级为模板模式（仍可回答，答案由条款原文拼接）。
 
 ## 二、功能清单
 
@@ -170,7 +179,7 @@ npm run dev
 
 ```bash
 # 后端单元测试（7 项：算法 8.1/8.2/8.3 场景 + 回溯绕开已有排课回归）
-cd "D:\deepseek\观澜\项目" && mvn test
+cd smart-scheduler && mvn test
 
 # 后端接口端到端（57 项，含 8 个漏洞的回归断言）
 python tests/e2e_check.py
@@ -273,7 +282,7 @@ docker compose ps         # 确认 5 个服务都 Up / healthy
 ## 六、目录结构
 
 ```
-D:\deepseek\观澜\项目
+smart-scheduler
 ├── docs/                    # 需求/架构/算法/评测/RAG/MQ/部署设计文档
 ├── src/main/java/com/guanlan/scheduler/
 │   ├── controller/          # REST 接口
